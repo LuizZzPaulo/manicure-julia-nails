@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julia Ramos Nail Designer</title>
+  <meta name="description" content="Agende seu horário com a Julia Ramos Nail Designer. Manicure, pedicure, esmaltação em gel e alongamento.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ⚠️ EXEMPLO: textos, preços, horários e fotos ainda são placeholders. -->
+
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="#inicio" class="logo">Julia<span>Ramos</span></a>
+      <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#contato">Contato</a>
+        <a href="agendar.html" class="botao botao--pequeno">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero__conteudo">
+        <p class="hero__etiqueta">São Vicente – SP</p>
+        <h1>Suas unhas,<br>seu momento de autocuidado.</h1>
+        <p class="hero__texto">Realçando sua beleza através das unhas. Agende em poucos toques, sem precisar chamar no Direct.</p>
+        <div class="hero__botoes">
+          <a href="agendar.html" class="botao">Agendar horário</a>
+          <a href="https://instagram.com/nail.juliaramos" class="botao botao--contorno" target="_blank" rel="noopener">Ver no Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status ao vivo (versão simples, para 1 profissional) -->
+    <section id="ao-vivo" class="secao ao-vivo">
+      <div class="container">
+        <div id="status-profissional" class="status-card">
+          <p class="aviso">Carregando agenda…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Serviços</h2>
+        <p class="secao__subtitulo">⚠️ Preços e durações de exemplo — a confirmar.</p>
+        <div class="cartoes">
+          <article class="cartao">
+            <span class="cartao__icone" aria-hidden="true">💅</span>
+            <h3>Manicure</h3>
+            <p>Cutilagem e esmaltação tradicional.</p>
+            <p class="cartao__preco">R$ 35</p>
+          </article>
+          <article class="cartao">
+            <span class="cartao__icone" aria-hidden="true">🦶</span>
+            <h3>Pedicure</h3>
+            <p>Cuidado completo para os pés.</p>
+            <p class="cartao__preco">R$ 40</p>
+          </article>
+          <article class="cartao cartao--destaque">
+            <span class="cartao__selo">Mais pedido</span>
+            <span class="cartao__icone" aria-hidden="true">✨</span>
+            <h3>Manicure + Pedicure</h3>
+            <p>O combo completo num só horário.</p>
+            <p class="cartao__preco">R$ 70</p>
+          </article>
+          <article class="cartao">
+            <span class="cartao__icone" aria-hidden="true">💎</span>
+            <h3>Alongamento em gel</h3>
+            <p>Unhas alongadas, com acabamento natural.</p>
+            <p class="cartao__preco">R$ 120</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao secao--destaque">
+      <div class="container sobre">
+        <div class="sobre__texto">
+          <h2 class="secao__titulo">Sobre a Julia</h2>
+          <p>Nail designer em São Vicente – SP, dedicada a realçar a beleza das suas clientes através de um trabalho cuidadoso e personalizado. ⚠️ Texto de exemplo — ajustar com a história real dela.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Galeria</h2>
+        <p class="secao__subtitulo">Alguns trabalhos da Julia.</p>
+        <div class="tons-esmalte" aria-hidden="true">
+          <span class="tons-esmalte__cor" style="background: var(--esmalte-nude)"></span>
+          <span class="tons-esmalte__cor" style="background: var(--esmalte-vinho)"></span>
+          <span class="tons-esmalte__cor" style="background: var(--esmalte-lilas)"></span>
+          <span class="tons-esmalte__cor" style="background: var(--esmalte-preto)"></span>
+        </div>
+        <div class="galeria">
+          <figure class="galeria__item">
+            <img src="img/nude.jpg" alt="Unhas em esmaltação nude com glitter dourado" width="700" height="700" loading="lazy">
+            <figcaption>Nude com glitter</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="img/perolado.jpg" alt="Unhas em esmaltação branca perolada" width="700" height="700" loading="lazy">
+            <figcaption>Perolado</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="img/lilas.jpg" alt="Unhas em esmaltação lilás perolado" width="700" height="700" loading="lazy">
+            <figcaption>Lilás</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="img/vinho.jpg" alt="Unhas esmaltadas em vinho" width="700" height="700" loading="lazy">
+            <figcaption>Vinho</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="img/preto-dourado.jpg" alt="Nail art em preto e dourado" width="700" height="700" loading="lazy">
+            <figcaption>Preto e dourado</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VÍDEOS (reels dela) ===== -->
+    <section id="videos" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Veja no vídeo</h2>
+        <p class="secao__subtitulo">Alguns dos processos, direto do Instagram da Julia.</p>
+        <div class="videos">
+          <figure class="videos__item">
+            <video src="video/reel1.mp4" controls muted playsinline preload="metadata"></video>
+          </figure>
+          <figure class="videos__item">
+            <video src="video/reel2.mp4" controls muted playsinline preload="metadata"></video>
+          </figure>
+          <figure class="videos__item">
+            <video src="video/reel3.mp4" controls muted playsinline preload="metadata"></video>
+          </figure>
+        </div>
+        <p class="aviso">Toque em um vídeo para assistir com som.</p>
+      </div>
+    </section>
+
+    <section id="contato" class="secao secao--destaque">
+      <div class="container contato">
+        <div>
+          <h2 class="secao__titulo">Horários</h2>
+          <p class="aviso">⚠️ Exemplo — confirmar com ela.</p>
+          <table class="horarios">
+            <tr><td>Terça a sábado</td><td>9h às 19h</td></tr>
+            <tr><td>Domingo e segunda</td><td>Fechado</td></tr>
+          </table>
+        </div>
+        <div>
+          <h2 class="secao__titulo">Contato</h2>
+          <p>São Vicente – SP</p>
+          <p><a href="https://instagram.com/nail.juliaramos" class="link" target="_blank" rel="noopener">@nail.juliaramos</a></p>
+          <a href="agendar.html" class="botao">Agendar horário</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>© <span id="ano">2026</span> Julia Ramos Nail Designer — projeto de exemplo, em avaliação.</p>
+      <p>Fotos: <a href="https://instagram.com/nail.juliaramos" target="_blank" rel="noopener">@nail.juliaramos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

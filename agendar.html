@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar horário | Julia Ramos Nail Designer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-agendar">
+
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="logo">Julia<span>Ramos</span></a>
+      <a href="index.html#ao-vivo" class="link-voltar">← Voltar</a>
+    </div>
+  </header>
+
+  <main class="secao">
+    <div class="container agendar">
+      <h1 class="secao__titulo">Agendar horário</h1>
+      <p class="secao__subtitulo">Só aparecem os horários que estão livres de verdade.</p>
+
+      <form id="form-agendar" novalidate>
+        <fieldset>
+          <legend>1. Serviço</legend>
+          <div id="opcoes-servico" class="opcoes"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Profissional</legend>
+          <div id="opcoes-profissional" class="opcoes"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Dia</legend>
+          <div id="opcoes-dia" class="opcoes opcoes--rolagem"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Horário</legend>
+          <div id="opcoes-hora" class="opcoes opcoes--horas">
+            <p class="aviso">Escolha serviço, profissional e dia.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Seus dados</legend>
+          <label>Nome
+            <input type="text" name="nome" autocomplete="name" maxlength="80" required>
+          </label>
+          <label>WhatsApp com DDD
+            <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" maxlength="16" required>
+          </label>
+        </fieldset>
+
+        <!-- Campo-armadilha: invisível para pessoas, alguns robôs preenchem mesmo assim -->
+        <div class="campo-armadilha" aria-hidden="true">
+          <label for="contato_empresa">Deixe este campo em branco</label>
+          <input type="text" id="contato_empresa" name="contato_empresa" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p id="mensagem" class="mensagem" role="alert" hidden></p>
+        <button type="submit" class="botao botao--largo">Confirmar agendamento</button>
+      </form>
+
+      <div id="confirmacao" class="confirmacao" hidden></div>
+    </div>
+  </main>
+
+  <script src="js/agendar.js"></script>
+</body>
+</html>

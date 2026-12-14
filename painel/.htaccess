@@ -1,0 +1,2 @@
+# Nada a bloquear aqui (o painel precisa ser acessível), mas o login.php
+# já protege o acesso: sem sessão válida, index.php redireciona para ele.

@@ -1,0 +1,246 @@
+/* =========================================================
+   JULIA RAMOS NAIL DESIGNER — estilos (EXEMPLO)
+   Mesma abordagem "mobile first" do projeto da barbearia.
+   Paleta refinada a partir do logo dela (dourado/bronze sobre
+   creme) — cor apenas, nenhuma foto foi copiada do Instagram.
+   ========================================================= */
+
+:root {
+  --cor-fundo: #faf4ec;
+  --cor-destaque: #b8884f;        /* dourado/bronze do logo "JR" */
+  --cor-destaque-escura: #93692f;
+  --cor-destaque-clara: #e8d2ab;  /* dourado claro, para detalhes */
+  --cor-texto: #4a3a2f;
+  --cor-texto-suave: #8a7a6a;
+  --cor-clara: #fff;
+  --raio: 16px;
+  --sombra: 0 6px 20px rgba(147, 105, 47, 0.14);
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Tons de esmalte vistos no perfil dela, usados como toque de cor */
+  --esmalte-nude: #d9b8a3;
+  --esmalte-vinho: #6e2430;
+  --esmalte-lilas: #c9a8b8;
+  --esmalte-preto: #2a2622;
+}
+
+/* "Mármore com veios dourados", no estilo do fundo das fotos dela —
+   feito só com gradientes de CSS, sem copiar nenhuma imagem. */
+.marmore {
+  background-color: #f5efe6;
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(184, 136, 79, 0.35) 41%, rgba(184, 136, 79, 0.35) 42%, transparent 43%),
+    linear-gradient(25deg, transparent 60%, rgba(184, 136, 79, 0.25) 61%, rgba(184, 136, 79, 0.25) 61.5%, transparent 62%),
+    linear-gradient(70deg, transparent 75%, rgba(147, 105, 47, 0.2) 76%, transparent 77%),
+    linear-gradient(160deg, #fdfaf5, #ece2d2);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.6; color: var(--cor-texto); background: var(--cor-fundo); }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; margin: 0 0 0.5em; }
+a { color: inherit; }
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+.botao {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--cor-destaque);
+  border-radius: 999px;
+  background: var(--cor-destaque);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.botao:hover, .botao:focus-visible { background: var(--cor-destaque-escura); border-color: var(--cor-destaque-escura); transform: translateY(-2px); }
+.botao--contorno { background: transparent; color: #fff; }
+.botao--contorno:hover { background: rgba(255,255,255,0.15); }
+.botao--pequeno { min-height: auto; padding: 0.5rem 1.1rem; }
+.botao--largo { width: 100%; }
+
+/* Cabeçalho e menu (igual estrutura do projeto da barbearia) */
+.cabecalho { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(74, 58, 47, 0.97); color: #fff; }
+.cabecalho__conteudo { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-family: var(--fonte-titulo); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.logo span { color: #ffe3d6; }
+
+.menu-botao { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 12px; border: 0; background: transparent; cursor: pointer; }
+.menu-botao span { display: block; height: 3px; background: #fff; border-radius: 3px; transition: transform 0.3s, opacity 0.3s; }
+.menu-aberto .menu-botao span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-aberto .menu-botao span:nth-child(2) { opacity: 0; }
+.menu-aberto .menu-botao span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.menu { position: absolute; top: 64px; left: 0; right: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem 1.5rem; background: var(--cor-destaque-escura); transform: translateY(-120%); visibility: hidden; transition: transform 0.3s, visibility 0.3s; }
+.menu-aberto .menu { transform: translateY(0); visibility: visible; }
+.menu a { padding: 0.75rem 0; font-size: 1.1rem; text-decoration: none; }
+.menu .botao { margin-top: 0.5rem; }
+
+.hero { display: flex; align-items: center; min-height: 92svh; padding: 96px 0 64px; color: #fff; background: linear-gradient(rgba(74,58,47,0.78), rgba(50,38,28,0.92)), linear-gradient(160deg, #cfa063, #93692f); }
+.hero__etiqueta { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.8rem; border: 1px solid #fff; border-radius: 999px; font-size: 0.85rem; }
+.hero h1 { font-size: clamp(2.1rem, 8vw, 3.8rem); }
+.hero__texto { max-width: 34rem; margin: 0 0 2rem; font-size: 1.1rem; }
+.hero__botoes { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.secao { padding: 3.5rem 0; }
+.secao--destaque { background: #f3e7d3; }
+.secao__titulo { font-size: clamp(1.7rem, 6vw, 2.3rem); }
+.secao__titulo::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 0.5rem; background: var(--cor-destaque); }
+.secao__subtitulo { margin: 0 0 1.5rem; color: var(--cor-texto-suave); }
+
+.aviso { color: #a9601e; background: #fff4e8; padding: 0.5rem 0.9rem; border-radius: var(--raio); display: inline-block; font-size: 0.9rem; }
+
+/* Status "ao vivo" de 1 profissional só */
+.status-card { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; border-radius: var(--raio); background: var(--cor-clara); box-shadow: var(--sombra); flex-wrap: wrap; }
+.ponto-vivo { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #22a559; animation: pulsar 1.6s infinite; flex-shrink: 0; }
+@keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(34,165,89,0.6); } 100% { box-shadow: 0 0 0 10px rgba(34,165,89,0); } }
+.status-card__texto { flex: 1; min-width: 200px; }
+.status-card strong { display: block; }
+
+.cartoes { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.cartao { position: relative; padding: 1.5rem; border-radius: var(--raio); background: var(--cor-clara); box-shadow: var(--sombra); }
+.cartao p { margin: 0 0 0.5rem; color: var(--cor-texto-suave); }
+.cartao__icone { font-size: 2rem; }
+.cartao__preco { font-size: 1.5rem; font-weight: 700; color: var(--cor-destaque-escura) !important; }
+.cartao--destaque { outline: 2px solid var(--cor-destaque); }
+.cartao__selo { position: absolute; top: 1rem; right: 1rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--cor-destaque); color: #fff; font-size: 0.75rem; font-weight: 700; }
+
+.tons-esmalte { display: flex; gap: 0.5rem; margin: -0.5rem 0 1.5rem; }
+.tons-esmalte__cor { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--cor-destaque-clara); }
+
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.galeria__item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  /* "mármore com veios dourados" (CSS puro) — aparece enquanto a foto carrega */
+  background-color: #f5efe6;
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(184, 136, 79, 0.4) 41%, rgba(184, 136, 79, 0.4) 42%, transparent 43%),
+    linear-gradient(25deg, transparent 60%, rgba(184, 136, 79, 0.3) 61%, rgba(184, 136, 79, 0.3) 61.5%, transparent 62%),
+    linear-gradient(160deg, #fdfaf5, #ece2d2);
+}
+
+.galeria__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-bottom: 1rem; }
+.videos__item {
+  margin: 0;
+  aspect-ratio: 9 / 16;         /* formato vertical, igual a um reel */
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  background: #000;
+}
+.videos__item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.galeria__item figcaption {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--cor-texto);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.contato { display: grid; gap: 2.5rem; }
+.horarios { width: 100%; border-collapse: collapse; }
+.horarios td { padding: 0.75rem 0; border-bottom: 1px solid rgba(147,105,47,0.2); }
+.horarios td:last-child { text-align: right; color: var(--cor-destaque-escura); }
+.link { color: var(--cor-destaque-escura); }
+
+.rodape { padding: 1.5rem 0; background: #5a3c32; color: #e8d5cc; font-size: 0.9rem; text-align: center; }
+
+/* Agendamento e painel (iguais ao projeto da barbearia) */
+.pagina-agendar .secao { padding-top: 96px; }
+.agendar { max-width: 640px; }
+.login { max-width: 360px; }
+.link-voltar { text-decoration: none; }
+.link-botao { border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
+.cabecalho__acoes { display: flex; align-items: center; gap: 1rem; }
+
+fieldset { margin: 0 0 1.75rem; padding: 0; border: 0; }
+legend { margin-bottom: 0.75rem; font-family: var(--fonte-titulo); font-size: 1.2rem; font-weight: 700; }
+
+.opcoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.opcoes--rolagem { display: flex; overflow-x: auto; padding-bottom: 0.4rem; }
+.opcoes--rolagem .opcao { flex: 0 0 84px; }
+.opcoes--horas { grid-template-columns: repeat(4, 1fr); }
+.opcoes--horas .aviso { grid-column: 1 / -1; margin: 0; }
+
+.opcao input { position: absolute; opacity: 0; }
+.opcao span { display: flex; flex-direction: column; justify-content: center; min-height: 48px; height: 100%; padding: 0.6rem; border: 2px solid #e8d2ab; border-radius: var(--raio); background: #fff; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.opcao small { color: var(--cor-texto-suave); font-size: 0.8rem; }
+.opcao input:checked + span { border-color: var(--cor-destaque); background: #f3e7d3; }
+.opcao input:focus-visible + span { outline: 3px solid var(--cor-destaque-escura); }
+
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+input[type="text"], input[type="tel"], input[type="password"], input[type="date"], select {
+  display: block; width: 100%; min-height: 48px; margin-top: 0.35rem; padding: 0.6rem 0.9rem;
+  border: 2px solid #e8d2ab; border-radius: var(--raio); font: inherit;
+}
+input:focus { border-color: var(--cor-destaque); outline: none; }
+.botao:disabled { opacity: 0.6; cursor: wait; }
+
+.mensagem { padding: 0.8rem 1rem; border-radius: var(--raio); background: #fde8e6; color: #9b2c22; }
+.confirmacao { text-align: center; }
+.confirmacao-curta { padding: 0.8rem 1rem; border-radius: var(--raio); background: #dcf3e5; color: #17703d; }
+.confirmacao__icone { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 1rem; border-radius: 50%; background: #dcf3e5; color: #17703d; font-size: 2rem; }
+
+.painel__filtros { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.painel__filtros label { margin: 0; font-weight: 600; }
+.painel__filtros input, .painel__filtros select { display: block; margin-top: 0.3rem; min-height: 44px; padding: 0.4rem 0.7rem; border: 2px solid #e8d2ab; border-radius: var(--raio); font: inherit; }
+.painel__lista { display: grid; gap: 0.75rem; }
+.painel__item { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 0.3rem 1rem; padding: 1rem; border-radius: var(--raio); background: #fff; box-shadow: var(--sombra); border-left: 5px solid #e8d2ab; }
+.painel__item--agendado { border-left-color: var(--cor-destaque); }
+.painel__item--atendido { border-left-color: #22a559; opacity: 0.75; }
+.painel__item--cancelado { border-left-color: #c0392b; opacity: 0.6; text-decoration: line-through; }
+.painel__hora { font-family: var(--fonte-titulo); font-size: 1.3rem; font-weight: 700; }
+.painel__info { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.9rem; }
+.painel__status { grid-column: 1 / -1; display: flex; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed #e8d2ab; gap: 0.4rem; }
+.painel__status form { display: flex; gap: 0.4rem; flex: 1; }
+.painel__status form button { flex: 1; }
+.barbeiro__estado, .painel__status .barbeiro__estado { padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: #f3e7d3; }
+.botao--perigo { background: #fff; border-color: #c0392b; color: #c0392b; }
+.botao--perigo:hover { background: #c0392b; color: #fff; }
+
+@media (min-width: 600px) {
+  .hero__botoes { flex-direction: row; }
+  .cartoes { grid-template-columns: repeat(2, 1fr); }
+  .galeria { grid-template-columns: repeat(4, 1fr); }
+  .videos { grid-template-columns: repeat(3, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+}
+
+@media (min-width: 900px) {
+  .menu-botao { display: none; }
+  .menu { position: static; flex-direction: row; align-items: center; gap: 1.75rem; padding: 0; background: none; transform: none; visibility: visible; }
+  .menu a { padding: 0; font-size: 1rem; }
+  .menu .botao { margin-top: 0; }
+  .secao { padding: 5rem 0; }
+  .cartoes { grid-template-columns: repeat(4, 1fr); }
+  .contato { grid-template-columns: 1fr 1fr; }
+  .opcoes--horas { grid-template-columns: repeat(6, 1fr); }
+  .painel__item { grid-template-columns: auto 1fr auto; }
+  .painel__status { grid-column: auto; flex-direction: column; align-items: flex-end; margin-top: 0; padding-top: 0; border-top: 0; }
+  .painel__status form button { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Campo-armadilha contra robôs de spam: some para pessoas, mas continua no HTML */
+.campo-armadilha {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

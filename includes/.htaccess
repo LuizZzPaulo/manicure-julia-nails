@@ -1,0 +1,9 @@
+# Impede que alguém abra estes arquivos direto pelo navegador.
+# As duas formas abaixo cobrem tanto servidores novos quanto mais antigos.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

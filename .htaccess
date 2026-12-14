@@ -1,0 +1,11 @@
+# Impede que os arquivos .sql (que têm a estrutura do banco) e .md (anotações
+# do projeto) sejam abertos direto pelo navegador, caso alguém adivinhe o nome.
+<FilesMatch "\.(sql|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

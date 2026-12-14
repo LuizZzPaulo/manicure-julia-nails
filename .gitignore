@@ -1,0 +1,3 @@
+# Configuração com dados reais do banco — nunca deve ir pro GitHub.
+# Use includes/config.sample.php como modelo (copie e preencha).
+includes/config.php
