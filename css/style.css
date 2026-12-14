@@ -221,6 +221,11 @@ input:focus { border-color: var(--cor-destaque); outline: none; }
 }
 
 @media (min-width: 900px) {
+  /* No celular, 92% da tela dá uma sensação de "capa cheia". Num monitor largo,
+     o mesmo texto curto fica sobrando muito espaço vazio embaixo — por isso
+     reduzimos a altura mínima aqui, só nas telas grandes. */
+  .hero { min-height: 70vh; padding: 72px 0; }
+
   .menu-botao { display: none; }
   .menu { position: static; flex-direction: row; align-items: center; gap: 1.75rem; padding: 0; background: none; transform: none; visibility: visible; }
   .menu a { padding: 0; font-size: 1rem; }
